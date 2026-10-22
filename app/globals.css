@@ -1,26 +1,192 @@
 @import "tailwindcss";
 
+@theme {
+  --font-sans: var(--font-amaranth), ui-sans-serif, system-ui, sans-serif;
+
+  --color-plum: #5b438e;
+  --color-plum-deep: #2e2240;
+  --color-plum-ink: #3f2e63;
+  --color-lilac: #ece6f4;
+  --color-sage: #88bf96;
+  --color-sage-deep: #3f7a4f;
+  --color-cream: #fff6cc;
+  --color-sand: #e1d6cb;
+  --color-linen: #fffcf9;
+  --color-ink: #2b2330;
+  --color-muted: #6a5f6e;
+  --color-taupe: #bfa498;
+  --color-peach: #ffbc7d;
+
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --text-display: clamp(3rem, 9vw, 8.5rem);
+  --text-display--line-height: 0.92;
+  --text-title: clamp(2.25rem, 5.2vw, 4.75rem);
+  --text-title--line-height: 1;
+  --text-lede: clamp(1.15rem, 1.6vw, 1.4rem);
+  --text-lede--line-height: 1.5;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 96px;
+  text-rendering: optimizeLegibility;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-linen);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--color-plum);
+  color: var(--color-cream);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-plum);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.on-dark :focus-visible,
+.on-dark:focus-visible {
+  outline-color: var(--color-cream);
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+@layer components {
+  /* Display type echoes the lowercase wordmark */
+  .display {
+    font-weight: 700;
+    line-height: 0.9;
+    text-transform: lowercase;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+  .title {
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 3rem;
+    padding: 0.8rem 1.6rem;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 1.02rem;
+    letter-spacing: 0.005em;
+    transition:
+      background-color 250ms var(--ease-soft),
+      color 250ms var(--ease-soft),
+      transform 250ms var(--ease-soft),
+      box-shadow 250ms var(--ease-soft);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn:active {
+    transform: scale(0.97);
+  }
+  .btn-plum {
+    background: var(--color-plum);
+    color: var(--color-cream);
+  }
+  .btn-plum:hover {
+    background: var(--color-plum-ink);
+    box-shadow: 0 10px 30px -12px rgb(91 67 142 / 0.7);
+  }
+  .btn-cream {
+    background: var(--color-cream);
+    color: var(--color-plum-deep);
+  }
+  .btn-cream:hover {
+    background: #fff;
+  }
+  .btn-ghost {
+    box-shadow: inset 0 0 0 1.5px currentColor;
+  }
+  .btn-ghost:hover {
+    background: color-mix(in srgb, currentColor 10%, transparent);
+  }
+
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1.5px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    /* keeps the line under the text when the link is padded for touch */
+    background-origin: content-box;
+    transition: background-size 350ms var(--ease-soft);
+  }
+  .link-underline:hover,
+  .link-underline:focus-visible {
+    background-size: 100% 1.5px;
+  }
+}
+
+@keyframes kenburns {
+  from {
+    transform: scale(1.12);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) rotate(4deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
 }

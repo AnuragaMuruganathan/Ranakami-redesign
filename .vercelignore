@@ -1,0 +1,5 @@
+.image-originals
+.next
+node_modules
+*.tsbuildinfo
+ranakami-ui-ux-audit.html
