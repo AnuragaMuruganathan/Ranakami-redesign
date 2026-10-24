@@ -151,6 +151,24 @@ html.lenis body {
   .link-underline:focus-visible {
     background-size: 100% 1.5px;
   }
+
+  /* "ranakami" runs ~3.72em wide: fill the container, never overflow it */
+  .footer-wordmark {
+    font-size: calc(100cqw / 3.78);
+  }
+  /* and shrink on short screens so the whole footer fits one viewport;
+     --footer-rest is the footer's height minus the wordmark's line box */
+  @media (min-width: 64rem) {
+    .footer-wordmark {
+      --footer-rest: 32rem;
+      font-size: min(calc(100cqw / 3.78), calc((100svh - var(--footer-rest)) / 0.78));
+    }
+  }
+  @media (min-width: 80rem) {
+    .footer-wordmark {
+      --footer-rest: 30rem;
+    }
+  }
 }
 
 @keyframes kenburns {

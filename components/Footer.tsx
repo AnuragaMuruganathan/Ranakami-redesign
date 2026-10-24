@@ -8,8 +8,8 @@ const link = "link-underline py-2.5 text-cream/90 lg:py-1";
 
 export default function Footer() {
   return (
-    <footer className="on-dark relative overflow-hidden bg-plum-deep text-cream">
-      <div className="relative mx-auto grid max-w-[1440px] grid-cols-2 gap-x-6 gap-y-10 px-4 pt-16 pb-4 md:px-8 lg:grid-cols-[1.3fr_1fr_1fr_1fr] lg:pt-20">
+    <footer className="on-dark relative flex flex-col overflow-hidden bg-plum-deep text-cream lg:min-h-[min(100svh,50rem)]">
+      <div className="relative mx-auto grid w-full max-w-[1440px] grid-cols-2 gap-x-6 gap-y-10 px-4 pt-16 pb-4 md:px-8 lg:grid-cols-[1.3fr_1fr_1fr_1fr] lg:pt-20">
         <div className="col-span-2 max-w-sm lg:col-span-1">
           <p className="text-[1.7rem] leading-tight font-bold">Ready when you are.</p>
           <p className="mt-3 text-cream/70">
@@ -77,11 +77,11 @@ export default function Footer() {
         </nav>
       </div>
 
-      <div className="relative mx-auto max-w-[1440px] px-4 md:px-8">
+      <div className="@container relative mx-auto mt-auto w-full max-w-[1440px] px-4 md:px-8">
         <div className="inline-flex max-w-full flex-col">
           <p
             aria-hidden
-            className="text-[23vw] leading-[0.78] font-bold lowercase tracking-[-0.05em] text-cream select-none lg:text-[19.5rem] xl:text-[22rem]"
+            className="footer-wordmark leading-[0.78] font-bold lowercase tracking-[-0.05em] text-cream select-none"
           >
             ranakami
           </p>
@@ -92,7 +92,7 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="relative mx-auto mt-8 flex max-w-[1440px] flex-col gap-1 border-t border-cream/12 px-4 py-3 text-sm text-cream/60 sm:flex-row sm:items-center sm:justify-between md:px-8">
+      <div className="relative mx-auto mt-8 flex w-full max-w-[1440px] flex-col gap-1 border-t border-cream/12 px-4 py-3 text-sm text-cream/60 sm:flex-row sm:items-center sm:justify-between md:px-8">
         <p>© {new Date().getFullYear()} Ranakami Wellness, Ubud</p>
         <a href={site.reviewUrl} target="_blank" rel="noopener noreferrer" className="link-underline self-start py-1 sm:self-auto">
           Write us a Google review
